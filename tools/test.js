@@ -51,6 +51,16 @@ const lessonSrc=id=>fs.readFileSync(path.join(ROOT,'lessons',fs.readdirSync(path
   ok('signature texts decode',Buffer.from(sig.png,'hex').slice(1,4).toString()==='PNG'&&Buffer.from(sig.gif,'hex').toString()==='GIF8'&&Buffer.from(sig.pdf,'hex').toString()==='%PDF'&&Buffer.from(sig.zip,'hex').slice(0,2).toString()==='PK');
   // consistency with the CyberQuest log puzzle: the timeline used in two lessons
   ok('forensics and blue team timelines agree on the attacker login time',L.forensics.includes('02:14:37')&&L.blueteam.includes('02:14:37'));
+  // staying safe: the password guessing table (10 billion guesses a second)
+  const R=1e10,secs=n=>n/R,yrs=n=>n/R/86400/365.25;
+  ok('26^8 is about 209 billion, about 21 seconds',Math.round(26**8/1e9)===209&&Math.round(secs(26**8))===21);has('safety','≈ 209 billion | about 21 seconds','8 lowercase');
+  ok('94^8 is about 6.1 quadrillion, about 7 days',(94**8/1e15).toFixed(1)==='6.1'&&Math.round(secs(94**8)/86400)===7);has('safety','≈ 6.1 quadrillion | about 7 days','8 random symbols');
+  ok('7776^4 is about 3.7 quadrillion, about 4 days',(7776**4/1e15).toFixed(1)==='3.7'&&Math.round(secs(7776**4)/86400)===4);has('safety','≈ 3.7 quadrillion | about 4 days','4 words');
+  ok('7776^5 is about 28 quintillion, about 90 years',Math.round(7776**5/1e18)===28&&Math.round(yrs(7776**5)/10)*10===90);has('safety','≈ 28 quintillion | about 90 years','5 words');
+  ok('7776^6 is about 221 sextillion, about 700,000 years',Math.round(7776**6/1e21)===221&&Math.round(yrs(7776**6)/1e5)*1e5===700000);has('safety','≈ 221 sextillion | about 700,000 years','6 words');
+  ok('7,776 is the number of five-dice rolls',6**5===7776);
+  has('safety','**3** copies','3-2-1 rule');has('safety','**7726**','scam text number');has('safety','report@phishing.gov.uk','NCSC phishing address');
+  ok('Report Fraud has replaced Action Fraud everywhere',Object.values(L).every(s=>!/actionfraud\.police\.uk/.test(s)));
   // law: statute numbers and penalties as stated
   for(const s of ['Up to 2 years','Up to 5 years','Up to 10 years','Up to 14 years','72 hours','£17.5 million or 4%'])ok('law lesson states "'+s+'"',L.law.includes(s));
 })();
