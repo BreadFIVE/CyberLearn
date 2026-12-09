@@ -105,7 +105,8 @@ if(errors.length){console.error('BUILD FAILED:\n  '+errors.join('\n  '));process
 
 /* ---------- page shell ---------- */
 const questUrl=q=>CFG.questBase+(q==='original'?'CyberQuest.html':'cyberquest-'+q+'.html');
-const LOCKDOWN=questUrl('lockdown'); /* CyberQuest: Lockdown, the incident response adventure, served from the CyberQuest repo */
+const LOCKDOWN=questUrl('lockdown');
+const ROLES=questUrl('roles'); /* the role quiz, served from the CyberQuest repo */ /* CyberQuest: Lockdown, the incident response adventure, served from the CyberQuest repo */
 const QUESTS={crypto:'Cipher Vault',osint:'OSINT Investigator',pentest:'Red Team Lab',forensics:'Digital Detectives',web:'Web Warriors',social:'Human Firewall',network:'Network Navigator',blueteam:'SOC Analyst',linux:'Terminal Trainer'};
 const shell=({title,body,lesson,cur,desc})=>`<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -148,6 +149,7 @@ fs.writeFileSync(path.join(OUT,'index.html'),shell({cur:'home',title:'CyberLearn
 <div class="chips"><span class="chip"><b>${lessons.length}</b> lessons</span><span class="chip">about <b>${Math.round(total/60)} hours</b> in total</span><span class="chip">No sign-up. Nothing leaves your device.</span></div>
 <p><a class="btn" href="${lessons[0].id}.html">Start with lesson 1</a> <a class="btn sec" href="${CFG.questBase}" target="_blank" rel="noopener">Open ${esc(CFG.questName)} ↗</a></p><p id="overall" class="chip" data-total="${lessons.length}" style="border:0;background:none"></p></section>
 <h2 style="margin:0">Choose a lesson</h2><div class="grid">${lessons.map(l=>`<a class="lcard" data-card="${l.id}" href="${l.id}.html" style="--accent:${l.accent}"><span class="badge"></span><span class="num">LESSON ${l.order} · ~${l.minutes} MIN · ${esc(l.level.toUpperCase())}</span><h3>${esc(l.icon)} ${esc(l.title)}</h3><p>${esc(l.summary)}</p></a>`).join('')}</div>
+<h2 style="margin:0">Find your path</h2><div class="grid"><a class="lcard" data-activity="roles" href="${ROLES}" target="_blank" rel="noopener" style="--accent:#b58bff"><span class="num">CYBERQUEST ACTIVITY · SOLO QUIZ · ~3 MIN</span><h3>🧭 Which cyber role suits you? ↗</h3><p>Ten quick questions about what you enjoy, matched to nine cyber security roles, each with the lesson to read and the challenges to try.</p></a></div>
 <h2 style="margin:0">Practise incident response</h2><div class="grid"><a class="lcard" data-adventure="lockdown" href="${LOCKDOWN}" target="_blank" rel="noopener" style="--accent:#ff5d6c"><span class="num">CYBERQUEST ACTIVITY · TEAM EXERCISE · ~60 MIN</span><h3>🚨 CyberQuest: Lockdown ↗</h3><p>A fictional college is hit by ransomware the week before exams. Your team makes the calls across seven acts, and every choice changes what happens next. Best after the Blue Team lesson.</p></a></div>
 <h2>How to use CyberLearn</h2><ul><li><b>On your own:</b> read a lesson, take the quiz, then try the matching challenge set.</li><li><b>In a group or class:</b> lessons print cleanly as handouts (use the print button on any lesson).</li><li><b>Not sure where to begin?</b> Lessons 1 to 3 need no technical background. Read <b>Law and ethics</b> before you try Pen Testing: it explains where the legal line is.</li></ul>
 <p class="noprint"><button class="btn sec" id="resetProgress">Clear my saved progress</button></p></div>`}));
