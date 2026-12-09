@@ -98,5 +98,15 @@
     "quiz": 10,
     "terms": 23,
     "quest": "blueteam"
+  },
+  {
+    "id": "safety",
+    "title": "Staying Safe Online: Protecting Yourself",
+    "order": 11,
+    "minutes": 19,
+    "words": 2894,
+    "quiz": 10,
+    "terms": 14,
+    "quest": null
   }
 ]

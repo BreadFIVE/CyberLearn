@@ -14,6 +14,7 @@ Baseline cyber security lessons that lead into the [CyberQuest](../cyberquest-co
 | 8 | Penetration Testing: Thinking Like an Attacker | Red Team Lab |
 | 9 | Digital Forensics: Following the Evidence | Digital Detectives |
 | 10 | Blue Team: Defending and Responding | SOC Analyst |
+| 11 | Staying Safe Online: Protecting Yourself | (personal security habits for everyone) |
 
 Every lesson page has a contents list, a quiz (saved on the learner's own device only), a glossary, a print button (good for handouts) and a link to its quest. There is also a combined glossary page. No accounts, no tracking, no server: it is plain static HTML.
 
