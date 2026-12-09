@@ -16,7 +16,7 @@ Baseline cyber security lessons that lead into the [CyberQuest](../cyberquest-co
 | 10 | Blue Team: Defending and Responding | SOC Analyst |
 | 11 | Staying Safe Online: Protecting Yourself | (personal security habits for everyone) |
 
-Every lesson page has a contents list, a quiz (saved on the learner's own device only), a glossary, a print button (good for handouts) and a link to its quest. There is also a combined glossary page. No accounts, no tracking, no server: it is plain static HTML.
+Every lesson page has a contents list, a quiz (saved on the learner's own device only), a glossary, a print button (good for handouts) and a link to its quest. There is also a combined glossary page. And a **"Which cyber role suits you?"** quiz (`roles.html`): ten questions about what a learner enjoys, matched to nine cyber roles, each linking to its lesson and CyberQuest set. Its questions and roles live in `site/roles.js`. No accounts, no tracking, no server: it is plain static HTML.
 
 ## Putting it on GitHub Pages
 

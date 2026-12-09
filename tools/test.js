@@ -67,7 +67,7 @@ const lessonSrc=id=>fs.readFileSync(path.join(ROOT,'lessons',fs.readdirSync(path
 
 /* ---------- 2. static checks on the built HTML ---------- */
 const pages=fs.readdirSync(DOCS).filter(f=>f.endsWith('.html'));
-const QUESTS=['crypto','osint','pentest','forensics','web','social','network','blueteam','linux','lockdown','roles'];
+const QUESTS=['crypto','osint','pentest','forensics','web','social','network','blueteam','linux','lockdown'];
 const questDocs=path.join(ROOT,'..','cyberquest-collection','docs');
 for(const f of pages){
   const h=read(f);
@@ -86,7 +86,7 @@ for(const f of pages){
     if(file)ok(f+': internal link exists '+u,fs.existsSync(path.join(DOCS,file)));
     if(file&&anchor&&fs.existsSync(path.join(DOCS,file)))ok(f+': anchor exists in target '+u,new RegExp(` id="${anchor}"`).test(read(file)));
   }
-  if(!['index.html','glossary.html'].includes(f)){
+  if(!['index.html','glossary.html','roles.html'].includes(f)){
     const toc=[...h.matchAll(/<aside class="toc">([\s\S]*?)<\/aside>/g)][0][1];
     ok(f+': contents list has at least 8 sections',(toc.match(/<a /g)||[]).length>=8);
   }
@@ -141,7 +141,7 @@ ok('glossary is in alphabetical order',gdt.every((t,i)=>!i||gdt[i-1].localeCompa
   const ctx=await b.newContext({viewport:{width:1100,height:800}});const page=await ctx.newPage();const errs=[];page.on('pageerror',e=>errs.push(String(e)));
   await page.goto('file://'+path.join(DOCS,'index.html'));
   ok('index shows all lesson cards',(await page.$$('.lcard[data-card]')).length===manifest.length);
-  ok('index links to the role quiz',(await page.$$('a.lcard[href="'+CFG.questBase+'cyberquest-roles.html"]')).length===1);
+  ok('index links to the role quiz',(await page.$$('a.lcard[href="roles.html"]')).length===1);
   ok('index links to the Lockdown adventure',(await page.$$('a.lcard[href="'+CFG.questBase+'cyberquest-lockdown.html"]')).length===1);
   await page.goto('file://'+path.join(DOCS,'network.html'));
   for(const q of await page.$$('.quiz .q'))await (await q.$('input[data-ok="1"]')).check();await page.click('#quizGo');
@@ -151,6 +151,34 @@ ok('glossary is in alphabetical order',gdt.every((t,i)=>!i||gdt[i-1].localeCompa
   const total=(await page.$$('.gloss dt')).length;await page.fill('#gsearch','hash');const shown=await page.$$eval('.gloss dt',e=>e.filter(x=>x.style.display!=='none').length);
   ok('glossary search narrows the list ('+shown+' of '+total+')',shown>0&&shown<total);
   ok('home/glossary have no script errors',errs.length===0);
+  /* role quiz: every role reachable, links resolve, back button, saved result, browse all, phone width */
+  {
+    const url='file://'+path.join(DOCS,'roles.html');const rerrs=[];
+    const rp=await ctx.newPage();rp.on('pageerror',e=>rerrs.push(String(e)));rp.on('console',x=>{if(x.type()==='error')rerrs.push(x.text())});
+    await rp.goto(url);
+    ok('role quiz: nav highlights the quiz',(await rp.$$('header.top nav a.on[href="roles.html"]')).length===1);
+    const {roles,qs}=await rp.evaluate(()=>({roles:Object.fromEntries(Object.entries(ROLES).map(([k,r])=>[k,{name:r.name,lesson:r.lesson[0],quest:r.quest[0]}])),qs:QS.map(q=>q.o.map(o=>o[1]))}));
+    ok('role quiz: every question has four options',qs.every(o=>o.length===4));
+    for(const [id,r] of Object.entries(roles)){
+      ok('role quiz: '+id+' links to an existing lesson '+r.lesson,fs.existsSync(path.join(DOCS,r.lesson)));
+      if(fs.existsSync(questDocs))ok('role quiz: '+id+' quest page exists in the quest repo '+r.quest,fs.existsSync(path.join(questDocs,r.quest)));
+      await rp.goto(url);await rp.click('#startBtn');
+      for(const o of qs){const best=o.reduce((b,w,i)=>(w[id]||0)>(o[b][id]||0)?i:b,0);await rp.click(`#qOpts .rq-opt[data-i="${best}"]`)}
+      const top=await rp.textContent('#topRole');
+      ok(`role quiz: answers favouring ${r.name} give ${top}`,top===r.name);
+      ok('role quiz: result suggests two more roles',(await rp.$$('#rqResult .rq-mini[data-role]')).length===2);
+      ok('role quiz: '+id+' result links to its lesson and quest',!!(await rp.$(`#rqResult a[href="${r.lesson}"]`))&&!!(await rp.$(`#rqResult a[href="${CFG.questBase}${r.quest}"]`)));
+    }
+    await rp.goto(url);await rp.click('#startBtn');await rp.click('#qOpts .rq-opt[data-i="2"]');await rp.click('#prevBtn');
+    ok('role quiz: back button returns to question 1 with its answer',(await rp.textContent('#qNum'))==='Question 1 of '+qs.length&&!!(await rp.$('#qOpts .rq-opt[data-i="2"][aria-pressed="true"]')));
+    await rp.reload();ok('role quiz: last result is remembered',(await rp.textContent('#lastResult')).includes('Last time on this device'));
+    await rp.click('#allBtn');ok('role quiz: browse all lists every role',(await rp.$$('#rqAll .rq-mini[data-role]')).length===Object.keys(roles).length);
+    await rp.setViewportSize({width:390,height:800});await rp.click('#startBtn2');
+    const w=await rp.evaluate(()=>[document.documentElement.scrollWidth,document.documentElement.clientWidth]);ok('role quiz: fits a phone screen ('+w+')',w[0]<=w[1]+1);
+    ok('role quiz: no console errors ('+rerrs.join(' | ')+')',rerrs.length===0);
+    await rp.close();
+  }
+
   await b.close();
   console.log(bad?`\nFAIL (${bad} problems)`:`\nPASS  ${manifest.length} lessons, ${manifest.reduce((a,m)=>a+m.quiz,0)} quiz questions, ${gdt.length} glossary terms`);
   process.exit(bad?1:0);
