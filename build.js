@@ -12,6 +12,7 @@ function inline(s){
   const codes=[];
   s=s.replace(/`([^`]+)`/g,(m,c)=>{codes.push(c);return '\u0000'+(codes.length-1)+'\u0000'});
   s=esc(s);
+  s=s.replace(/\]\(quest:([a-z]+)\)/g,(m,q)=>`](${CFG.questBase}cyberquest-${q}.html)`); /* [text](quest:lockdown) links to a CyberQuest page */
   s=s.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|#[^)\s]*|[a-z0-9._\/-]+\.html(?:#[^)\s]*)?)\)/gi,(m,t,u)=>`<a href="${u}"${/^https?:/.test(u)?' target="_blank" rel="noopener"':''}>${t}</a>`);
   s=s.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])\*([^*\s][^*]*)\*/g,'$1<i>$2</i>');
   s=s.replace(/\^([^^\s]+)\^/g,'<sup>$1</sup>');
@@ -104,6 +105,7 @@ if(errors.length){console.error('BUILD FAILED:\n  '+errors.join('\n  '));process
 
 /* ---------- page shell ---------- */
 const questUrl=q=>CFG.questBase+(q==='original'?'CyberQuest.html':'cyberquest-'+q+'.html');
+const LOCKDOWN=questUrl('lockdown'); /* CyberQuest: Lockdown, the incident response adventure, served from the CyberQuest repo */
 const QUESTS={crypto:'Cipher Vault',osint:'OSINT Investigator',pentest:'Red Team Lab',forensics:'Digital Detectives',web:'Web Warriors',social:'Human Firewall',network:'Network Navigator',blueteam:'SOC Analyst',linux:'Terminal Trainer'};
 const shell=({title,body,lesson,cur,desc})=>`<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -111,7 +113,7 @@ const shell=({title,body,lesson,cur,desc})=>`<!DOCTYPE html>
 <link rel="stylesheet" href="assets/style.css"></head>
 <body${lesson?` data-lesson="${lesson}"`:''}>
 <header class="top"><div class="wrap topin"><a class="logo" href="index.html">CYBER<span>LEARN</span></a>
-<nav><a href="index.html"${cur==='home'?' class="on"':''}>Lessons</a><a href="glossary.html"${cur==='gloss'?' class="on"':''}>Glossary</a><a href="${CFG.questBase}" target="_blank" rel="noopener">${esc(CFG.questName)} ↗</a></nav></div><div class="rbar"><i></i></div></header>
+<nav><a href="index.html"${cur==='home'?' class="on"':''}>Lessons</a><a href="glossary.html"${cur==='gloss'?' class="on"':''}>Glossary</a><a href="${LOCKDOWN}" target="_blank" rel="noopener">Lockdown ↗</a><a href="${CFG.questBase}" target="_blank" rel="noopener">${esc(CFG.questName)} ↗</a></nav></div><div class="rbar"><i></i></div></header>
 ${body}
 <footer><div class="wrap">${esc(CFG.footer)}</div></footer>
 <script src="assets/app.js"></script></body></html>`;
@@ -146,6 +148,7 @@ fs.writeFileSync(path.join(OUT,'index.html'),shell({cur:'home',title:'CyberLearn
 <div class="chips"><span class="chip"><b>${lessons.length}</b> lessons</span><span class="chip">about <b>${Math.round(total/60)} hours</b> in total</span><span class="chip">No sign-up. Nothing leaves your device.</span></div>
 <p><a class="btn" href="${lessons[0].id}.html">Start with lesson 1</a> <a class="btn sec" href="${CFG.questBase}" target="_blank" rel="noopener">Open ${esc(CFG.questName)} ↗</a></p><p id="overall" class="chip" data-total="${lessons.length}" style="border:0;background:none"></p></section>
 <h2 style="margin:0">Choose a lesson</h2><div class="grid">${lessons.map(l=>`<a class="lcard" data-card="${l.id}" href="${l.id}.html" style="--accent:${l.accent}"><span class="badge"></span><span class="num">LESSON ${l.order} · ~${l.minutes} MIN · ${esc(l.level.toUpperCase())}</span><h3>${esc(l.icon)} ${esc(l.title)}</h3><p>${esc(l.summary)}</p></a>`).join('')}</div>
+<h2 style="margin:0">Practise incident response</h2><div class="grid"><a class="lcard" data-adventure="lockdown" href="${LOCKDOWN}" target="_blank" rel="noopener" style="--accent:#ff5d6c"><span class="num">CYBERQUEST ACTIVITY · TEAM EXERCISE · ~60 MIN</span><h3>🚨 CyberQuest: Lockdown ↗</h3><p>A fictional college is hit by ransomware the week before exams. Your team makes the calls across seven acts, and every choice changes what happens next. Best after the Blue Team lesson.</p></a></div>
 <h2>How to use CyberLearn</h2><ul><li><b>On your own:</b> read a lesson, take the quiz, then try the matching challenge set.</li><li><b>In a group or class:</b> lessons print cleanly as handouts (use the print button on any lesson).</li><li><b>Not sure where to begin?</b> Lessons 1 to 3 need no technical background. Read <b>Law and ethics</b> before you try Pen Testing: it explains where the legal line is.</li></ul>
 <p class="noprint"><button class="btn sec" id="resetProgress">Clear my saved progress</button></p></div>`}));
 

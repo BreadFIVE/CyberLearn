@@ -169,6 +169,8 @@ Paying a ransom funds criminals, gives no guarantee of getting data back, and ma
 
 Incident response is as much about people as technology. Keep **clear notes** with times. Tell the right people at the right time: managers, legal, sometimes the regulator (data breaches may need reporting to the ICO within 72 hours) and customers. Use plain language. Say what you know, what you do not know, and what you are doing next. And look after the team: a long incident is tiring, and tired people make mistakes.
 
+> **Try it:** Play [CyberQuest: Lockdown](quest:lockdown), an incident response adventure. A fictional college is hit by ransomware the week before exams, and your team decides what happens next across seven acts. It works well as a group tabletop exercise.
+
 ## Making attacks harder: controls
 
 Security measures (called **controls**) come in three types:

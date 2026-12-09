@@ -57,7 +57,7 @@ const lessonSrc=id=>fs.readFileSync(path.join(ROOT,'lessons',fs.readdirSync(path
 
 /* ---------- 2. static checks on the built HTML ---------- */
 const pages=fs.readdirSync(DOCS).filter(f=>f.endsWith('.html'));
-const QUESTS=['crypto','osint','pentest','forensics','web','social','network','blueteam','linux'];
+const QUESTS=['crypto','osint','pentest','forensics','web','social','network','blueteam','linux','lockdown'];
 const questDocs=path.join(ROOT,'..','cyberquest-collection','docs');
 for(const f of pages){
   const h=read(f);
@@ -76,7 +76,7 @@ for(const f of pages){
     if(file)ok(f+': internal link exists '+u,fs.existsSync(path.join(DOCS,file)));
     if(file&&anchor&&fs.existsSync(path.join(DOCS,file)))ok(f+': anchor exists in target '+u,new RegExp(` id="${anchor}"`).test(read(file)));
   }
-  if(f!=='index.html'&&f!=='glossary.html'){
+  if(!['index.html','glossary.html'].includes(f)){
     const toc=[...h.matchAll(/<aside class="toc">([\s\S]*?)<\/aside>/g)][0][1];
     ok(f+': contents list has at least 8 sections',(toc.match(/<a /g)||[]).length>=8);
   }
@@ -126,7 +126,8 @@ const gl=read('glossary.html');ok('glossary lists every term ('+manifest.reduce(
   // home page + glossary
   const ctx=await b.newContext({viewport:{width:1100,height:800}});const page=await ctx.newPage();const errs=[];page.on('pageerror',e=>errs.push(String(e)));
   await page.goto('file://'+path.join(DOCS,'index.html'));
-  ok('index shows all lesson cards',(await page.$$('.lcard')).length===manifest.length);
+  ok('index shows all lesson cards',(await page.$$('.lcard[data-card]')).length===manifest.length);
+  ok('index links to the Lockdown adventure',(await page.$$('a.lcard[href="'+CFG.questBase+'cyberquest-lockdown.html"]')).length===1);
   await page.goto('file://'+path.join(DOCS,'network.html'));
   for(const q of await page.$$('.quiz .q'))await (await q.$('input[data-ok="1"]')).check();await page.click('#quizGo');
   await page.goto('file://'+path.join(DOCS,'index.html'));
