@@ -60,11 +60,13 @@ Most file types begin with a short, fixed pattern of bytes, called a **file sign
 
 | File type | Starts with (hex) | Readable as |
 |---|---|---|
-| PNG image | `89 50 4E 47 0D 0A 1A 0A` | `.PNG` |
-| JPEG image | `FF D8 FF` | (not readable text) |
+| PNG image | `89 50 4E 47 0D 0A 1A 0A` | `.PNG....` |
+| JPEG image | `FF D8 FF` | `ÿØÿ` |
 | GIF image | `47 49 46 38` | `GIF8` |
 | PDF document | `25 50 44 46` | `%PDF` |
 | ZIP archive | `50 4B 03 04` | `PK..` |
+
+A dot (`.`) stands for a byte that is not a printable character, which is how hex viewers such as `xxd` show it. The JPEG bytes are not plain ASCII at all: a basic text editor shows them as the odd symbols `ÿØÿ`, while a hex viewer shows only `...`. That is why investigators read signatures in hex rather than as text.
 
 > **Example:** An investigator is given a file called `holiday.jpg`. Opening it in a **hex viewer** shows it begins `50 4B 03 04`. That is the ZIP signature, not JPEG. The file is really a ZIP archive that has been disguised. (Note that modern Word, Excel and PowerPoint files, such as `.docx`, are also ZIP archives inside, so context matters.)
 
