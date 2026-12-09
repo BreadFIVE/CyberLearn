@@ -149,11 +149,8 @@ The Social Engineering lesson explains how attackers manipulate people. Here are
 | **Account recovery code scams** | "Sorry, I sent my code to your number by mistake, can you send it back?" The code is for *your* account |
 | **Free gaming currency and skins** | "Log in here to claim free in-game currency." The page steals your gaming account |
 | **Fake job and money-mule offers** | "Earn £500 a week, just let money pass through your bank account." This is money laundering, a serious crime, and the person who lends the account carries the risk |
-| **Sextortion** | Someone builds trust, gets an intimate image or claims to have one, then demands money or more images |
 
 Ask yourself: **is this message pushing me to act quickly, pay, or hand over a code or password?** If yes, stop and check by a different route: phone the person on a number you already know, or open the official app yourself instead of using the link.
-
-> **Remember:** If someone is threatening you or trying to blackmail you with images, **it is not your fault**, and you are not in trouble. Do not pay and do not send anything more. Stop replying, keep the evidence, and tell an adult you trust. In the UK, Childline (0800 1111) and CEOP can help, and Childline's Report Remove service can help get images taken down.
 
 ## Your digital footprint and privacy
 
@@ -266,12 +263,12 @@ Q: Why should you install security updates soon after they appear?
 - Updates delete malware from other people's devices
 ? Patches fix known vulnerabilities. The window between a fix and your update is when you are most exposed.
 
-Q: Someone online threatens to share an image of you unless you pay. What is the best response?
-- Pay quickly so it goes away
-- Send another image to calm them down
-+ Do not pay or reply, keep the evidence, and tell a trusted adult or a service such as Childline
-- Delete all your accounts and tell nobody
-? It is not your fault. Paying usually leads to more demands. Support services and the police can help, and images can often be taken down.
+Q: A post offers "£500 a week, just let money pass through your bank account". What is it?
+- A normal part-time job
++ A money-mule scam: moving criminals' money is money laundering, and the account holder carries the risk
+- A safe way to earn interest
+- Only illegal if the amount is over £10,000
+? Lending your account to move other people's money is money laundering. It can lead to a criminal record and a closed bank account.
 ```
 
 ```glossary
@@ -288,7 +285,6 @@ Backup :: A copy of important files kept somewhere else, so they can be restored
 3-2-1 backup rule :: Keep 3 copies of important data, on 2 kinds of storage, with 1 copy kept somewhere else.
 SIM swap :: Tricking a phone company into moving someone's number to an attacker's SIM card, so texts go to the attacker.
 Money mule :: Someone who lets criminals pass stolen money through their bank account, which is a crime.
-Sextortion :: Blackmail using intimate images, real or claimed, to demand money or more images.
 ```
 
 ```further
@@ -296,6 +292,5 @@ NCSC Cyber Aware | https://www.ncsc.gov.uk/cyberaware/home | The UK government's
 Report Fraud | https://www.reportfraud.police.uk/ | The UK's national service for reporting fraud and cyber crime, which replaced Action Fraud.
 NCSC: report a scam | https://www.ncsc.gov.uk/collection/phishing-scams | How to report scam emails, texts, websites and adverts.
 Have I Been Pwned | https://haveibeenpwned.com/ | Check whether your email address has appeared in a known data breach.
-Childline | https://www.childline.org.uk/ | Free, confidential support for under-19s, including help removing images shared online.
 Get Safe Online | https://www.getsafeonline.org/ | Plain-English advice on staying safe online, for individuals and families.
 ```
