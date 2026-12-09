@@ -271,8 +271,8 @@ Key :: The secret value that controls how a cipher scrambles a message.
 Kerckhoffs's principle :: A system should stay secure even if everything except the key is public.
 Encoding :: Changing the format of data (such as Base64). It has no key and gives no secrecy.
 Encryption :: Scrambling data so that only someone with the right key can read it.
-Hashing :: Turning any input into a fixed-length, one-way fingerprint.
-Brute force :: Trying every possible key until one works.
+Hashing :: Turning any input into a fixed-length, one-way fingerprint called a hash. Matching hashes prove that a copy is identical to the original.
+Brute force :: Trying a large number of passwords or keys, or every possible one, until one works.
 Frequency analysis :: Breaking a cipher by counting how often letters appear.
 One-time pad :: An unbreakable cipher that uses a random key as long as the message, used only once.
 XOR :: A bit operation that outputs 1 when the two bits differ. Doing it twice with the same key restores the original.

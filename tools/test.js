@@ -92,7 +92,11 @@ for(const m of manifest){
   ok(m.id+': every quiz question has exactly one correct option',[...h.matchAll(/<div class="q">([\s\S]*?)<\/div>/g)].every(q=>(q[1].match(/data-ok="1"/g)||[]).length===1));
 }
 ok('index lists every lesson',manifest.every(m=>read('index.html').includes('href="'+m.id+'.html"')));
-const gl=read('glossary.html');ok('glossary lists every term ('+manifest.reduce((a,m)=>a+m.terms,0)+')',(gl.match(/<dt>/g)||[]).length===manifest.reduce((a,m)=>a+m.terms,0));
+const gesc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const gl=read('glossary.html'),gdt=[...gl.matchAll(/<dt>([\s\S]*?)<\/dt>/g)].map(x=>x[1].toLowerCase());
+ok('glossary has no repeated terms ('+gdt.length+' terms)',gdt.length>0&&new Set(gdt).size===gdt.length);
+ok('glossary lists every lesson\'s terms',fs.readdirSync(path.join(__dirname,'..','lessons')).every(f=>{const b=(fs.readFileSync(path.join(__dirname,'..','lessons',f),'utf8').match(/```glossary\n([\s\S]*?)```/)||['',''])[1];return b.split('\n').filter(x=>x.includes('::')).every(x=>gdt.includes(gesc(x.split('::')[0].trim()).toLowerCase()))}));
+ok('glossary is in alphabetical order',gdt.every((t,i)=>!i||gdt[i-1].localeCompare(t,'en',{sensitivity:'base'})<=0));
 
 /* ---------- 3. in a real browser ---------- */
 (async()=>{
@@ -137,6 +141,6 @@ const gl=read('glossary.html');ok('glossary lists every term ('+manifest.reduce(
   ok('glossary search narrows the list ('+shown+' of '+total+')',shown>0&&shown<total);
   ok('home/glossary have no script errors',errs.length===0);
   await b.close();
-  console.log(bad?`\nFAIL (${bad} problems)`:`\nPASS  ${manifest.length} lessons, ${manifest.reduce((a,m)=>a+m.quiz,0)} quiz questions, ${manifest.reduce((a,m)=>a+m.terms,0)} glossary terms`);
+  console.log(bad?`\nFAIL (${bad} problems)`:`\nPASS  ${manifest.length} lessons, ${manifest.reduce((a,m)=>a+m.quiz,0)} quiz questions, ${gdt.length} glossary terms`);
   process.exit(bad?1:0);
 })();

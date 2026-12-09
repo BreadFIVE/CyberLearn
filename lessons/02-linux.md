@@ -379,10 +379,10 @@ Permissions :: Settings that say who may read, write or execute a file.
 Owner :: The user who owns a file and has the first set of permissions.
 chmod :: The command that changes a file's permissions.
 sudo :: A command that runs one other command with administrator rights.
-Least privilege :: Giving users and programs only the access they need.
+Least privilege :: Giving each user, program or part of a system only the access it needs, and no more.
 Privilege escalation :: Gaining higher access than you were given, such as moving from an ordinary user to root.
 Script :: A text file containing a list of commands that run together.
-Log :: A file that records events, such as logins, usually in /var/log.
+Log :: A record of events on a system, such as logins, with timestamps. On Linux, logs are usually kept in /var/log.
 ```
 
 ```further
