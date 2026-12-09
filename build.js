@@ -106,21 +106,21 @@ if(errors.length){console.error('BUILD FAILED:\n  '+errors.join('\n  '));process
 /* ---------- page shell ---------- */
 const questUrl=q=>CFG.questBase+(q==='original'?'CyberQuest.html':'cyberquest-'+q+'.html');
 const LOCKDOWN=questUrl('lockdown');
-const ROLES=questUrl('roles'); /* the role quiz, served from the CyberQuest repo */ /* CyberQuest: Lockdown, the incident response adventure, served from the CyberQuest repo */
+/* CyberQuest: Lockdown, the incident response adventure, served from the CyberQuest repo */
 const QUESTS={crypto:'Cipher Vault',osint:'OSINT Investigator',pentest:'Red Team Lab',forensics:'Digital Detectives',web:'Web Warriors',social:'Human Firewall',network:'Network Navigator',blueteam:'SOC Analyst',linux:'Terminal Trainer'};
-const shell=({title,body,lesson,cur,desc})=>`<!DOCTYPE html>
+const shell=({title,body,lesson,cur,desc,script})=>`<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc||CFG.tagline)}">
 <link rel="stylesheet" href="assets/style.css"></head>
 <body${lesson?` data-lesson="${lesson}"`:''}>
 <header class="top"><div class="wrap topin"><a class="logo" href="index.html">CYBER<span>LEARN</span></a>
-<nav><a href="index.html"${cur==='home'?' class="on"':''}>Lessons</a><a href="glossary.html"${cur==='gloss'?' class="on"':''}>Glossary</a><a href="${LOCKDOWN}" target="_blank" rel="noopener">Lockdown ↗</a><a href="${CFG.questBase}" target="_blank" rel="noopener">${esc(CFG.questName)} ↗</a></nav></div><div class="rbar"><i></i></div></header>
+<nav><a href="index.html"${cur==='home'?' class="on"':''}>Lessons</a><a href="glossary.html"${cur==='gloss'?' class="on"':''}>Glossary</a><a href="roles.html"${cur==='roles'?' class="on"':''}>Role quiz</a><a href="${LOCKDOWN}" target="_blank" rel="noopener">Lockdown ↗</a><a href="${CFG.questBase}" target="_blank" rel="noopener">${esc(CFG.questName)} ↗</a></nav></div><div class="rbar"><i></i></div></header>
 ${body}
 <footer><div class="wrap">${esc(CFG.footer)}</div></footer>
-<script src="assets/app.js"></script></body></html>`;
+<script src="assets/app.js"></script>${script?`<script src="${script}"></script>`:''}</body></html>`;
 
 fs.rmSync(OUT,{recursive:true,force:true});fs.mkdirSync(path.join(OUT,'assets'),{recursive:true});
-fs.copyFileSync(path.join(ROOT,'site/style.css'),path.join(OUT,'assets/style.css'));fs.copyFileSync(path.join(ROOT,'site/app.js'),path.join(OUT,'assets/app.js'));
+fs.copyFileSync(path.join(ROOT,'site/style.css'),path.join(OUT,'assets/style.css'));fs.copyFileSync(path.join(ROOT,'site/app.js'),path.join(OUT,'assets/app.js'));fs.copyFileSync(path.join(ROOT,'site/roles.js'),path.join(OUT,'assets/roles.js'));
 fs.writeFileSync(path.join(OUT,'.nojekyll'),'');
 
 lessons.forEach((l,n)=>{
@@ -149,7 +149,7 @@ fs.writeFileSync(path.join(OUT,'index.html'),shell({cur:'home',title:'CyberLearn
 <div class="chips"><span class="chip"><b>${lessons.length}</b> lessons</span><span class="chip">about <b>${Math.round(total/60)} hours</b> in total</span><span class="chip">No sign-up. Nothing leaves your device.</span></div>
 <p><a class="btn" href="${lessons[0].id}.html">Start with lesson 1</a> <a class="btn sec" href="${CFG.questBase}" target="_blank" rel="noopener">Open ${esc(CFG.questName)} ↗</a></p><p id="overall" class="chip" data-total="${lessons.length}" style="border:0;background:none"></p></section>
 <h2 style="margin:0">Choose a lesson</h2><div class="grid">${lessons.map(l=>`<a class="lcard" data-card="${l.id}" href="${l.id}.html" style="--accent:${l.accent}"><span class="badge"></span><span class="num">LESSON ${l.order} · ~${l.minutes} MIN · ${esc(l.level.toUpperCase())}</span><h3>${esc(l.icon)} ${esc(l.title)}</h3><p>${esc(l.summary)}</p></a>`).join('')}</div>
-<h2 style="margin:0">Find your path</h2><div class="grid"><a class="lcard" data-activity="roles" href="${ROLES}" target="_blank" rel="noopener" style="--accent:#b58bff"><span class="num">CYBERQUEST ACTIVITY · SOLO QUIZ · ~3 MIN</span><h3>🧭 Which cyber role suits you? ↗</h3><p>Ten quick questions about what you enjoy, matched to nine cyber security roles, each with the lesson to read and the challenges to try.</p></a></div>
+<h2 style="margin:0">Find your path</h2><div class="grid"><a class="lcard" data-activity="roles" href="roles.html" style="--accent:#b58bff"><span class="num">QUIZ · ~3 MIN · ANY LEVEL</span><h3>🧭 Which cyber role suits you?</h3><p>Ten quick questions about what you enjoy, matched to nine cyber security roles, each with the lesson to read and the challenges to try.</p></a></div>
 <h2 style="margin:0">Practise incident response</h2><div class="grid"><a class="lcard" data-adventure="lockdown" href="${LOCKDOWN}" target="_blank" rel="noopener" style="--accent:#ff5d6c"><span class="num">CYBERQUEST ACTIVITY · TEAM EXERCISE · ~60 MIN</span><h3>🚨 CyberQuest: Lockdown ↗</h3><p>A fictional college is hit by ransomware the week before exams. Your team makes the calls across seven acts, and every choice changes what happens next. Best after the Blue Team lesson.</p></a></div>
 <h2>How to use CyberLearn</h2><ul><li><b>On your own:</b> read a lesson, take the quiz, then try the matching challenge set.</li><li><b>In a group or class:</b> lessons print cleanly as handouts (use the print button on any lesson).</li><li><b>Not sure where to begin?</b> Lessons 1 to 3 need no technical background. Read <b>Law and ethics</b> before you try Pen Testing: it explains where the legal line is.</li></ul>
 <p class="noprint"><button class="btn sec" id="resetProgress">Clear my saved progress</button></p></div>`}));
@@ -163,6 +163,21 @@ const lessonLinks=ls=>ls.map(l=>`<a href="${l.id}.html#terms">(${esc(l.title)})<
 const senseHtml=e=>e.senses.length===1?`${inline(e.senses[0].d)} ${lessonLinks(e.senses[0].ls)}`:e.senses.map((s,i)=>`<b>${i+1}.</b> ${inline(s.d)} ${lessonLinks(s.ls)}`).join(' ');
 fs.writeFileSync(path.join(OUT,'glossary.html'),shell({cur:'gloss',title:'Glossary · CyberLearn',body:`<div class="wrap"><section class="hero"><h1>Glossary</h1><p class="lead">${terms.length} key terms from every lesson. Search, or follow a link to the lesson where the term is explained.</p><input id="gsearch" class="search" type="search" placeholder="Search terms…" aria-label="Search the glossary"></section>
 <article style="max-width:820px"><dl class="gloss">${terms.map(e=>`<dt>${esc(e.t)}</dt><dd>${senseHtml(e)}</dd>`).join('')}</dl></article></div>`}));
+
+/* role quiz: the page is a skeleton here; questions, roles and logic are in site/roles.js */
+fs.writeFileSync(path.join(OUT,'roles.html'),shell({cur:'roles',title:'Which cyber role suits you? · CyberLearn',desc:'A ten-question quiz that matches what you enjoy to a cyber security role, with a lesson to read and challenges to try.',script:'assets/roles.js',body:`<div class="wrap rq" id="rq" data-quest-base="${esc(CFG.questBase)}">
+<section id="rqWelcome" class="hero"><div class="chip" style="display:inline-block">Find your path</div><h1>🧭 Which cyber role suits you?</h1>
+<p class="lead">Cyber security isn't one job. It's investigators, builders, code-breakers, testers, communicators and planners. Answer ten quick questions about what you enjoy and we'll match you to the roles that fit, with a lesson to read and challenges to try for each one.</p>
+<ul class="rq-dim"><li><b>No wrong answers.</b> Pick what sounds most like you, not what sounds most "techy".</li><li><b>About 3 minutes.</b> You can go back and change an answer.</li><li><b>Private.</b> Your answers stay in this browser. Only your last result is remembered on this device.</li></ul>
+<p id="lastResult" class="chip rq-hidden" style="border:0;background:none;padding:0"></p>
+<p><button class="btn" id="startBtn">Start the quiz</button> <button class="btn sec" id="allBtn">Browse all roles</button></p></section>
+<section id="rqQuiz" class="rq-card rq-hidden" aria-live="polite">
+<div class="rq-prog"><span id="qNum">Question 1 of 10</span><button class="btn sec rq-back" id="prevBtn">← Back</button></div>
+<div class="rq-bar"><i id="qBar"></i></div><p class="rq-q" id="qText"></p><div class="rq-opts" id="qOpts"></div></section>
+<section id="rqResult" class="rq-hidden"></section>
+<section id="rqAll" class="rq-hidden"></section>
+<p class="rq-dim" style="font-size:14px">A bit of fun to help you explore, not a careers test. Every role here has room for all kinds of people.</p>
+</div>`}));
 
 fs.writeFileSync(path.join(OUT,'manifest.json'),JSON.stringify(lessons.map(l=>({id:l.id,title:l.title,order:l.order,minutes:l.minutes,words:l.words,quiz:l.quiz.length,terms:l.gloss.length,quest:l.quest||null})),null,2));
 for(const w of warn)console.warn('warning: '+w);

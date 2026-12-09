@@ -197,7 +197,7 @@ Work through this list over the next week. Each line blocks a real, common attac
 
 ## What to do next
 
-Try the quiz, then pick the **two** checklist items you have not done yet and do them today. If you enjoyed this lesson, the Social Engineering lesson goes deeper into how scams are designed, the Cryptography lesson explains hashing and the public-key ideas behind passkeys, and the **Human Firewall** challenges in CyberQuest let you practise spotting phishing safely. Curious where cyber could take you? Try the [Which cyber role suits you?](quest:roles) quiz.
+Try the quiz, then pick the **two** checklist items you have not done yet and do them today. If you enjoyed this lesson, the Social Engineering lesson goes deeper into how scams are designed, the Cryptography lesson explains hashing and the public-key ideas behind passkeys, and the **Human Firewall** challenges in CyberQuest let you practise spotting phishing safely. Curious where cyber could take you? Try the [Which cyber role suits you?](roles.html) quiz.
 
 ```quiz
 Q: Which account is usually the most important one to protect first?
