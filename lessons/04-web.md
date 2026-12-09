@@ -277,7 +277,7 @@ Authentication :: Checking who you are.
 Authorisation :: Checking what you are allowed to do.
 IDOR :: Insecure Direct Object Reference: reaching someone else's data by changing an ID the server does not check.
 Information disclosure :: A system revealing details, such as software versions, that help attackers.
-Least privilege :: Giving each part of a system only the access it needs.
+Least privilege :: Giving each user, program or part of a system only the access it needs, and no more.
 CSRF :: Cross-site request forgery: tricking a logged-in browser into sending an unwanted request.
 OWASP Top 10 :: A regularly updated list of the most serious web application security risks.
 ```

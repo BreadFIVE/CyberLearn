@@ -229,7 +229,7 @@ Unauthorised access :: Getting into a system or its data without the permission 
 Authorisation :: Permission, ideally in writing, from someone with the authority to give it.
 Scope :: The exact list of systems and actions that a test is allowed to cover.
 Rules of engagement :: The agreed rules for a test: times, methods, limits and contacts.
-Penetration test :: A security test carried out with the owner's permission to find weaknesses.
+Penetration test :: A permitted, human-led attempt to find and use weaknesses in a system, in order to improve it.
 Ethical hacker :: A security professional who works with permission to find and help fix weaknesses.
 White hat :: A hacker who works with permission to improve security.
 Black hat :: A hacker who breaks in for personal gain or to cause harm.

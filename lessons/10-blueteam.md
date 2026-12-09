@@ -296,7 +296,7 @@ False positive :: An alert that flags something harmless.
 Alert fatigue :: When too many alerts make analysts miss the important ones.
 Triage :: Sorting alerts by seriousness and likelihood so the most important are handled first.
 Playbook :: A step-by-step procedure for handling a type of alert or incident.
-Brute force :: Trying a large number of passwords or keys until one works.
+Brute force :: Trying a large number of passwords or keys, or every possible one, until one works.
 Persistence :: A method an attacker uses to keep access after a restart or logout.
 Indicator of compromise :: A clue that a system may have been breached.
 Cyber kill chain :: A model of an attack as a series of stages from research to achieving the goal.
@@ -305,7 +305,7 @@ Incident response :: The organised process of dealing with a security incident.
 Containment :: Stopping an incident from spreading.
 Eradication :: Removing the cause of an incident, such as malware or a bad account.
 Ransomware :: Malware that encrypts files and demands payment to restore them.
-Defence in depth :: Using several layers of protection.
+Defence in depth :: Using several layers of protection, so that one failure is not fatal.
 Segmentation :: Dividing a network into separate zones to limit the spread of an attack.
 ```
 

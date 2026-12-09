@@ -233,7 +233,7 @@ Q: Why must you check time zones when building a timeline from several logs?
 Digital forensics :: Recovering and analysing digital evidence in a way that can be relied on and explained.
 Forensic image :: An exact, bit-for-bit copy of a drive or device, used so the original is never altered.
 Write blocker :: A device that lets data be read from a drive but never written to it.
-Hash :: A fixed-length fingerprint of data, used to prove that a copy is identical.
+Hashing :: Turning any input into a fixed-length, one-way fingerprint called a hash. Matching hashes prove that a copy is identical to the original.
 Chain of custody :: The record of who handled evidence, when and where.
 Order of volatility :: The principle of collecting the most fragile evidence first.
 File signature :: A fixed pattern of bytes at the start of a file that shows its true type, also called a magic number.
@@ -247,7 +247,7 @@ Header (email) :: Hidden lines in an email that record its journey and authentic
 SPF :: An email check that the sending server is allowed to send for the domain.
 DKIM :: An email check using a digital signature added by the sending domain.
 DMARC :: A policy that says what to do when SPF or DKIM checks fail.
-Log :: A record of events on a system, with timestamps.
+Log :: A record of events on a system, such as logins, with timestamps. On Linux, logs are usually kept in /var/log.
 Timeline :: Events from several sources arranged in time order to show what happened.
 Packet capture :: A recording of network traffic, often a .pcap file.
 Wireshark :: A free tool for viewing and analysing packet captures.

@@ -152,10 +152,15 @@ fs.writeFileSync(path.join(OUT,'index.html'),shell({cur:'home',title:'CyberLearn
 <h2>How to use CyberLearn</h2><ul><li><b>On your own:</b> read a lesson, take the quiz, then try the matching challenge set.</li><li><b>In a group or class:</b> lessons print cleanly as handouts (use the print button on any lesson).</li><li><b>Not sure where to begin?</b> Lessons 1 to 3 need no technical background. Read <b>Law and ethics</b> before you try Pen Testing: it explains where the legal line is.</li></ul>
 <p class="noprint"><button class="btn sec" id="resetProgress">Clear my saved progress</button></p></div>`}));
 
-/* glossary */
-const terms=[];lessons.forEach(l=>l.gloss.forEach(([t,d])=>terms.push({t,d,l})));terms.sort((a,b)=>a.t.localeCompare(b.t,'en',{sensitivity:'base'}));
+/* glossary: one entry per term. A term defined in several lessons is listed once, linking to each lesson;
+   if the lessons define it differently (e.g. Authorisation in Web vs Law), each meaning is shown as a numbered sense. */
+const byTerm=new Map();
+lessons.forEach(l=>l.gloss.forEach(([t,d])=>{const k=t.toLowerCase();if(!byTerm.has(k))byTerm.set(k,{t,senses:[]});const e=byTerm.get(k),s=e.senses.find(x=>x.d===d);if(s)s.ls.push(l);else e.senses.push({d,ls:[l]})}));
+const terms=[...byTerm.values()].sort((a,b)=>a.t.localeCompare(b.t,'en',{sensitivity:'base'}));
+const lessonLinks=ls=>ls.map(l=>`<a href="${l.id}.html#terms">(${esc(l.title)})</a>`).join(' ');
+const senseHtml=e=>e.senses.length===1?`${inline(e.senses[0].d)} ${lessonLinks(e.senses[0].ls)}`:e.senses.map((s,i)=>`<b>${i+1}.</b> ${inline(s.d)} ${lessonLinks(s.ls)}`).join(' ');
 fs.writeFileSync(path.join(OUT,'glossary.html'),shell({cur:'gloss',title:'Glossary · CyberLearn',body:`<div class="wrap"><section class="hero"><h1>Glossary</h1><p class="lead">${terms.length} key terms from every lesson. Search, or follow a link to the lesson where the term is explained.</p><input id="gsearch" class="search" type="search" placeholder="Search terms…" aria-label="Search the glossary"></section>
-<article style="max-width:820px"><dl class="gloss">${terms.map(x=>`<dt>${esc(x.t)}</dt><dd>${inline(x.d)} <a href="${x.l.id}.html#terms">(${esc(x.l.title)})</a></dd>`).join('')}</dl></article></div>`}));
+<article style="max-width:820px"><dl class="gloss">${terms.map(e=>`<dt>${esc(e.t)}</dt><dd>${senseHtml(e)}</dd>`).join('')}</dl></article></div>`}));
 
 fs.writeFileSync(path.join(OUT,'manifest.json'),JSON.stringify(lessons.map(l=>({id:l.id,title:l.title,order:l.order,minutes:l.minutes,words:l.words,quiz:l.quiz.length,terms:l.gloss.length,quest:l.quest||null})),null,2));
 for(const w of warn)console.warn('warning: '+w);

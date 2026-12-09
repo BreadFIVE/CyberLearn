@@ -244,7 +244,6 @@ Q: Why do organisations want a no-blame culture for reporting phishing?
 
 ```glossary
 Social engineering :: Manipulating people into giving information or access.
-Pretext :: A made-up scenario used to make a request seem believable.
 Phishing :: A fraudulent message that pretends to be from a trusted source to get you to click, open or reveal something.
 Spear phishing :: Phishing aimed at one specific person or organisation, using real details about them.
 Whaling :: Spear phishing aimed at senior people.
@@ -252,7 +251,7 @@ Smishing :: Phishing by SMS or messaging apps.
 Vishing :: Phishing by voice call.
 Quishing :: Phishing that uses a malicious QR code.
 Business email compromise :: Impersonating a boss or supplier by email to get staff to pay money or change bank details.
-Pretexting :: Inventing a believable scenario to extract information.
+Pretexting :: Inventing a believable made-up scenario, called a pretext, to get information or access.
 Baiting :: Offering something tempting, such as a USB drive or free download, to deliver malware.
 Tailgating :: Following an authorised person through a secure door.
 Shoulder surfing :: Watching someone enter a password or read a screen.
