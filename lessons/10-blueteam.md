@@ -198,7 +198,7 @@ Security guidance has changed. The UK's NCSC advises: use **long passwords**, su
 
 ## Skills and careers
 
-SOC analyst is one of the most common first jobs in cyber. Typical skills include networking and Linux basics, reading logs, understanding common attacks, clear writing, and staying calm under pressure. People often arrive through an apprenticeship, a college course, or from IT support, and many later move into incident response, threat hunting, penetration testing or security engineering. Useful certificates for beginners include **CompTIA Security+** and **CySA+**, and hands-on, practical ones from learning platforms. Shift work is common in a 24-hour SOC, and curiosity and good communication matter as much as technical skills.
+SOC analyst is one of the most common first jobs in cyber. (Not sure which role fits you? Try the [Which cyber role suits you?](quest:roles) quiz.) Typical skills include networking and Linux basics, reading logs, understanding common attacks, clear writing, and staying calm under pressure. People often arrive through an apprenticeship, a college course, or from IT support, and many later move into incident response, threat hunting, penetration testing or security engineering. Useful certificates for beginners include **CompTIA Security+** and **CySA+**, and hands-on, practical ones from learning platforms. Shift work is common in a 24-hour SOC, and curiosity and good communication matter as much as technical skills.
 
 ## How to practise
 

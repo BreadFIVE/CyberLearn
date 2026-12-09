@@ -67,7 +67,7 @@ const lessonSrc=id=>fs.readFileSync(path.join(ROOT,'lessons',fs.readdirSync(path
 
 /* ---------- 2. static checks on the built HTML ---------- */
 const pages=fs.readdirSync(DOCS).filter(f=>f.endsWith('.html'));
-const QUESTS=['crypto','osint','pentest','forensics','web','social','network','blueteam','linux','lockdown'];
+const QUESTS=['crypto','osint','pentest','forensics','web','social','network','blueteam','linux','lockdown','roles'];
 const questDocs=path.join(ROOT,'..','cyberquest-collection','docs');
 for(const f of pages){
   const h=read(f);
@@ -141,6 +141,7 @@ ok('glossary is in alphabetical order',gdt.every((t,i)=>!i||gdt[i-1].localeCompa
   const ctx=await b.newContext({viewport:{width:1100,height:800}});const page=await ctx.newPage();const errs=[];page.on('pageerror',e=>errs.push(String(e)));
   await page.goto('file://'+path.join(DOCS,'index.html'));
   ok('index shows all lesson cards',(await page.$$('.lcard[data-card]')).length===manifest.length);
+  ok('index links to the role quiz',(await page.$$('a.lcard[href="'+CFG.questBase+'cyberquest-roles.html"]')).length===1);
   ok('index links to the Lockdown adventure',(await page.$$('a.lcard[href="'+CFG.questBase+'cyberquest-lockdown.html"]')).length===1);
   await page.goto('file://'+path.join(DOCS,'network.html'));
   for(const q of await page.$$('.quiz .q'))await (await q.$('input[data-ok="1"]')).check();await page.click('#quizGo');
