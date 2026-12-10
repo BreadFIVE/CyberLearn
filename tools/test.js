@@ -143,6 +143,7 @@ ok('glossary is in alphabetical order',gdt.every((t,i)=>!i||gdt[i-1].localeCompa
   ok('index shows all lesson cards',(await page.$$('.lcard[data-card]')).length===manifest.length);
   ok('index links to the role quiz',(await page.$$('a.lcard[href="roles.html"]')).length===1);
   ok('index links to the Lockdown adventure',(await page.$$('a.lcard[href="'+CFG.questBase+'cyberquest-lockdown.html"]')).length===1);
+  ok('top bar does not link to the team adventures',(await page.$$('header.top nav a[href$=".html"][href*="cyberquest-"]')).length===0);
   await page.goto('file://'+path.join(DOCS,'network.html'));
   for(const q of await page.$$('.quiz .q'))await (await q.$('input[data-ok="1"]')).check();await page.click('#quizGo');
   await page.goto('file://'+path.join(DOCS,'index.html'));

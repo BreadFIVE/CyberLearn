@@ -114,7 +114,7 @@ const shell=({title,body,lesson,cur,desc,script})=>`<!DOCTYPE html>
 <link rel="stylesheet" href="assets/style.css"></head>
 <body${lesson?` data-lesson="${lesson}"`:''}>
 <header class="top"><div class="wrap topin"><a class="logo" href="index.html">CYBER<span>LEARN</span></a>
-<nav><a href="index.html"${cur==='home'?' class="on"':''}>Lessons</a><a href="glossary.html"${cur==='gloss'?' class="on"':''}>Glossary</a><a href="roles.html"${cur==='roles'?' class="on"':''}>Role quiz</a><a href="${LOCKDOWN}" target="_blank" rel="noopener">Lockdown ↗</a><a href="${CFG.questBase}" target="_blank" rel="noopener">${esc(CFG.questName)} ↗</a></nav></div><div class="rbar"><i></i></div></header>
+<nav><a href="index.html"${cur==='home'?' class="on"':''}>Lessons</a><a href="glossary.html"${cur==='gloss'?' class="on"':''}>Glossary</a><a href="roles.html"${cur==='roles'?' class="on"':''}>Role quiz</a><a href="${CFG.questBase}" target="_blank" rel="noopener">${esc(CFG.questName)} ↗</a></nav></div><div class="rbar"><i></i></div></header>
 ${body}
 <footer><div class="wrap">${esc(CFG.footer)}</div></footer>
 <script src="assets/app.js"></script>${script?`<script src="${script}"></script>`:''}</body></html>`;
